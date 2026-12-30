@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+reports/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env*
+.DS_Store
+*.docx
+*.pdf
+private/
+.pnpm-store/
+next-env.d.ts

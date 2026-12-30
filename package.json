@@ -1,0 +1,42 @@
+{
+  "name": "ai-training-fair-use",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack && pagefind --site out && node scripts/access.mjs && node scripts/verify.mjs",
+    "test": "vitest run",
+    "smoke": "playwright test",
+    "check": "tsc --noEmit",
+    "lint:content": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "@next/mdx": "^16",
+    "@mdx-js/loader": "^3",
+    "@mdx-js/react": "^3",
+    "d3-shape": "^3",
+    "framer-motion": "^12",
+    "@radix-ui/react-dialog": "^1",
+    "zod": "^4",
+    "yaml": "^2"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4",
+    "typescript": "^5.9",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/d3-shape": "^3",
+    "@types/mdx": "^2",
+    "vitest": "^4",
+    "@playwright/test": "^1.58",
+    "@axe-core/playwright": "^4",
+    "pagefind": "^1",
+    "lighthouse": "^13",
+    "prettier": "^3"
+  }
+}
