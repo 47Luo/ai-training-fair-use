@@ -5,6 +5,10 @@
 
 [体验模拟案例](https://47luo.github.io/ai-training-fair-use/)　[探索论证地图](https://47luo.github.io/ai-training-fair-use/argument/)　[进入三步检验法实验室](https://47luo.github.io/ai-training-fair-use/three-step/)
 
+[![模拟案例首屏，能下载就能用来训练吗？](docs/preview.png)](https://47luo.github.io/ai-training-fair-use/)
+
+[下载单文件离线演示](./训练复制的边界-离线演示.html)　保存后用浏览器打开，无需安装开发环境。
+
 ## 能下载，就能用来训练吗？
 
 小说平台允许批量下载，合同却没有提到模型训练。从这个模拟案例开始，你可以改变许可条件，梳理需要查证的事实，并对照论文中的原文和不同观点。
@@ -32,6 +36,8 @@ node scripts/preview.mjs
 ```
 
 打开 http://127.0.0.1:4192/ 。Playwright 默认使用本机 Chrome。项目使用 Next.js、TypeScript、Tailwind、MDX、D3、Framer Motion、Radix UI、Zod 和 Pagefind。
+
+[研究结构与命题索引](docs/architecture.md)　[发布说明](DEPLOY.md)　[内容维护与引用核查](docs/editor.md)
 
 ## 引用与隐私
 
