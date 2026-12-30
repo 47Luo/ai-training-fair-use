@@ -1,0 +1,567 @@
+[
+  {
+    "id": "C01",
+    "title": "训练目的能改变复制事实吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "先查明副本，再审查许可和例外。",
+    "fullClaim": "把小说扫描成文件，再从中学习语言规律。目的能解释为何扫描，却不能抹去文件已被制作的事实。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "第二章第三节",
+    "sourceQuote": "因而，就已经形成的训练副本而言，承认开发者实施了复制只是判断的起点。",
+    "sourceSpan": {
+      "paragraph": 184,
+      "start": 0,
+      "end": 34
+    },
+    "relatedStatutes": [
+      "10",
+      "24"
+    ],
+    "relatedCases": [
+      "K1"
+    ],
+    "relatedCitations": [
+      "L0",
+      "L1"
+    ],
+    "supports": [
+      "C02"
+    ],
+    "rebuts": [
+      "训练过程只提取思想和规律。"
+    ],
+    "conditions": [
+      "已保存受保护表达"
+    ],
+    "counterarguments": [
+      "训练过程只提取思想和规律。"
+    ],
+    "openQuestions": [
+      "副本由哪个主体制作并保管？"
+    ],
+    "tags": [
+      "复制"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "reproduction"
+  },
+  {
+    "id": "C02",
+    "title": "模型也会成为复制件吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "全文副本、瞬时运算和参数固定要分别判断。",
+    "fullClaim": "保存全文形成副本。随运算结束而消失的数据缺少稳定固定。模型只有在固定了受保护表达时才可能成为复制件。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "下载并保存的全文副本构成复制，固定了作品受保护表达的模型参数也可构成复制，依附于当前运算、随运算结束而消失的临时数据则不受复制权控制",
+    "sourceSpan": {
+      "paragraph": 39,
+      "start": 40,
+      "end": 106
+    },
+    "relatedStatutes": [
+      "10"
+    ],
+    "relatedCases": [
+      "K1"
+    ],
+    "relatedCitations": [
+      "L3"
+    ],
+    "supports": [
+      "C01"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "排除其他来源，检查能否稳定复现"
+    ],
+    "counterarguments": [
+      "一次相似输出也可能来自用户输入或外部检索。"
+    ],
+    "openQuestions": [
+      "删除训练文件后，参数还能再现哪些表达？"
+    ],
+    "tags": [
+      "复制"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "pipeline"
+  },
+  {
+    "id": "C03",
+    "title": "技术上必要，就能免责吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "非表达性使用和技术中间复制均有解释限度。",
+    "fullClaim": "技术目的解释复制所起的作用。即使复制是必需步骤，能否免于许可仍须另找规范依据。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "“非表达性使用”与“技术中间复制”都不能单独否定已经完成的全文复制",
+    "sourceSpan": {
+      "paragraph": 39,
+      "start": 107,
+      "end": 140
+    },
+    "relatedStatutes": [
+      "10"
+    ],
+    "relatedCases": [
+      "K1"
+    ],
+    "relatedCitations": [
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "supports": [
+      "C01"
+    ],
+    "rebuts": [
+      "有人将传播性作为复制权控制的附加条件。"
+    ],
+    "conditions": [
+      "区分完整保存与暂时处理"
+    ],
+    "counterarguments": [
+      "有人将传播性作为复制权控制的附加条件。"
+    ],
+    "openQuestions": [
+      "内部使用是否改变复制件的性质？"
+    ],
+    "tags": [
+      "复制"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "reproduction"
+  },
+  {
+    "id": "C04",
+    "title": "法定许可能解决海量交易吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "免去逐件谈判，仍要定价、识别和分配。",
+    "fullClaim": "统一收费还需要识别作品和分配报酬。运行成本与尚未形成的市场价格使一般性法定许可缺少可靠基础。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "法定许可虽可免去逐一协商，但高昂的运行成本可能削弱权利人补偿效果，且现阶段法定定价缺乏可靠依据，因而不宜作为训练复制的一般方案",
+    "sourceSpan": {
+      "paragraph": 40,
+      "start": 0,
+      "end": 63
+    },
+    "relatedStatutes": [],
+    "relatedCases": [],
+    "relatedCitations": [
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "supports": [
+      "C08"
+    ],
+    "rebuts": [
+      "过渡性法定许可可以保留获酬机会。"
+    ],
+    "conditions": [
+      "比较管理成本与作者实际所得"
+    ],
+    "counterarguments": [
+      "过渡性法定许可可以保留获酬机会。"
+    ],
+    "openQuestions": [
+      "哪些交易足以提供定价基准？"
+    ],
+    "tags": [
+      "许可"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "licensing"
+  },
+  {
+    "id": "C05",
+    "title": "为模仿特定作者训练呢？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "作者建议原则上排除这类定制型训练。",
+    "fullClaim": "目标作者通常可以识别，竞争损失也可能集中于少数人。即使难以联系，也要考察针对性竞争。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "第三章第二节",
+    "sourceQuote": "因此，本文主张，对围绕少数特定作者的作品开展、以生成其风格内容为主要目的的训练，原则上应排除合理使用",
+    "sourceSpan": {
+      "paragraph": 216,
+      "start": 0,
+      "end": 50
+    },
+    "relatedStatutes": [],
+    "relatedCases": [],
+    "relatedCitations": [
+      "L8"
+    ],
+    "supports": [
+      "C10"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "少数作者为主要语料且主要目的在模仿其风格"
+    ],
+    "counterarguments": [
+      "身份或继承关系不清可能阻碍许可。"
+    ],
+    "openQuestions": [
+      "混合语料如何查明主要目的？"
+    ],
+    "tags": [
+      "许可"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "typology"
+  },
+  {
+    "id": "C06",
+    "title": "数据集中，授权也集中吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "能整批下载，未必能整批取得训练授权。",
+    "fullClaim": "先看提供方是否有权许可这部作品用于这项训练，再看其他渠道能否以合理条件授权。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "语料集中并不意味着授权集中",
+    "sourceSpan": {
+      "paragraph": 40,
+      "start": 144,
+      "end": 157
+    },
+    "relatedStatutes": [
+      "29"
+    ],
+    "relatedCases": [
+      "K3"
+    ],
+    "relatedCitations": [
+      "L8"
+    ],
+    "supports": [
+      "C07",
+      "C08"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "评价单位是具体复制行为"
+    ],
+    "counterarguments": [
+      "集中平台未获授权，也可能直接联系作者。"
+    ],
+    "openQuestions": [
+      "合同覆盖哪些用途、期限和地域？"
+    ],
+    "tags": [
+      "许可"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "typology"
+  },
+  {
+    "id": "C07",
+    "title": "何时优先取得许可？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "可合理取得对应许可的数据库型训练，许可优先。",
+    "fullClaim": "同样的服务若能经交易提供，免付对价主要节省采购支出，未必给公众增加利益。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "数据库型训练适用许可优先原则",
+    "sourceSpan": {
+      "paragraph": 40,
+      "start": 204,
+      "end": 218
+    },
+    "relatedStatutes": [
+      "29"
+    ],
+    "relatedCases": [
+      "K3"
+    ],
+    "relatedCitations": [
+      "L8"
+    ],
+    "supports": [
+      "C06"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "有权主体可按合理条件许可具体用途"
+    ],
+    "counterarguments": [
+      "数据库可能只提供访问权。"
+    ],
+    "openQuestions": [
+      "常规协商成本何时成为真实障碍？"
+    ],
+    "tags": [
+      "许可"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "licensing"
+  },
+  {
+    "id": "C08",
+    "title": "许可困难就足够了吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "还需公共收益和有限的市场影响。",
+    "fullClaim": "比较改用已获许可或公有领域材料后的服务差异，把公共收益落在特定功能上，再考察创作激励。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "对于分散型训练，只有在存在真实许可障碍、争议语料能够带来实际公共收益且对作品市场和创作激励影响有限时，无偿使用才具有制度上的正当性",
+    "sourceSpan": {
+      "paragraph": 40,
+      "start": 219,
+      "end": 284
+    },
+    "relatedStatutes": [],
+    "relatedCases": [
+      "K3"
+    ],
+    "relatedCitations": [
+      "L7",
+      "L8"
+    ],
+    "supports": [
+      "C10"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "三项条件须同时检验"
+    ],
+    "counterarguments": [
+      "模型整体价值不能说明这批语料不可替代。"
+    ],
+    "openQuestions": [
+      "用哪些对照材料才能测试替代性？"
+    ],
+    "tags": [
+      "许可"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "typology"
+  },
+  {
+    "id": "C09",
+    "title": "谁可以增设合理使用情形？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "本文认为，个案衡量不能独立创设训练例外。",
+    "fullClaim": "作者逐项考察了第24条列举的使用方式，认为难以容纳训练中的全文复制。第13项限定了增设例外的规范来源。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "《著作权法》第24条第1款既有情形不能涵盖训练中的全文复制，第13项又将新增例外限定于法律、行政法规，法院不能仅凭个案利益衡量认定此类复制构成合理使用",
+    "sourceSpan": {
+      "paragraph": 41,
+      "start": 0,
+      "end": 75
+    },
+    "relatedStatutes": [
+      "24"
+    ],
+    "relatedCases": [
+      "K2"
+    ],
+    "relatedCitations": [
+      "L9",
+      "L10"
+    ],
+    "supports": [
+      "C10"
+    ],
+    "rebuts": [
+      "基于早期送审稿的讨论留有更大衡量空间。"
+    ],
+    "conditions": [
+      "区分送审稿和现行条文"
+    ],
+    "counterarguments": [
+      "基于早期送审稿的讨论留有更大衡量空间。"
+    ],
+    "openQuestions": [
+      "一般限制能否提供独立的豁免依据？"
+    ],
+    "tags": [
+      "审查"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "statute"
+  },
+  {
+    "id": "C10",
+    "title": "新增例外怎样限定？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "在实施条例中为特定分散型训练增设例外是立法建议。",
+    "fullClaim": "建议对已发表作品设定许可障碍、特定功能贡献、必要范围等条件，同时规定排除情形、指明义务及两项一般限制。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "本文据此主张在《著作权法实施条例》中为符合特定条件的分散型训练增设合理使用例外，并就适用范围、排除情形、指明义务及两项一般限制提出建议条文",
+    "sourceSpan": {
+      "paragraph": 41,
+      "start": 76,
+      "end": 145
+    },
+    "relatedStatutes": [
+      "24"
+    ],
+    "relatedCases": [
+      "K2"
+    ],
+    "relatedCitations": [
+      "L11"
+    ],
+    "supports": [
+      "C11"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "建议条文尚不能作为现实豁免依据"
+    ],
+    "counterarguments": [
+      "放宽准入可能挤压既有的许可市场。"
+    ],
+    "openQuestions": [
+      "不能逐件署名时如何说明来源？"
+    ],
+    "tags": [
+      "审查"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "statute"
+  },
+  {
+    "id": "C11",
+    "title": "同类作品增加能证明损害吗？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "市场稀释是后两步的待证事实。",
+    "fullClaim": "检验同一需求的替代、可归因的供给规模和重要利用方式的实质减损，再考察权利人承担的负担。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "在新增例外的实质审查中，可归因于具体复制行为的市场稀释是三步检验法后两步的待证事实，不构成独立的审查要件",
+    "sourceSpan": {
+      "paragraph": 41,
+      "start": 146,
+      "end": 198
+    },
+    "relatedStatutes": [
+      "24"
+    ],
+    "relatedCases": [
+      "K3"
+    ],
+    "relatedCitations": [
+      "L13",
+      "L14",
+      "L15"
+    ],
+    "supports": [
+      "C12"
+    ],
+    "rebuts": [
+      "有观点主张仅在第三步考虑风格竞争。"
+    ],
+    "conditions": [
+      "需连接具体复制与市场影响"
+    ],
+    "counterarguments": [
+      "有观点主张仅在第三步考虑风格竞争。"
+    ],
+    "openQuestions": [
+      "读者是否因推荐规则改变而流失？"
+    ],
+    "tags": [
+      "审查"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "market-dilution"
+  },
+  {
+    "id": "C12",
+    "title": "证据不足，谁承担后果？",
+    "type": "本文主张",
+    "status": "core",
+    "shortClaim": "区分侵权认定、合理使用抗辩与损害赔偿。",
+    "fullClaim": "区分最终证明责任与提交资料的义务。拒不提交记录的后果应限于该记录能够证明的事项。",
+    "confidence": "high",
+    "confidenceBasis": "原稿直接表述，标记仅反映出处的明确程度",
+    "jurisdiction": "中国",
+    "sourceSection": "摘要",
+    "sourceQuote": "在事实认定与举证方面，本文区分侵权认定、合理使用抗辩与损害赔偿三个层面，讨论证明责任、证据提出义务、证明妨碍及证据不足的法律后果",
+    "sourceSpan": {
+      "paragraph": 41,
+      "start": 199,
+      "end": 263
+    },
+    "relatedStatutes": [
+      "54",
+      "59"
+    ],
+    "relatedCases": [
+      "K2",
+      "K3"
+    ],
+    "relatedCitations": [
+      "L12"
+    ],
+    "supports": [
+      "C11"
+    ],
+    "rebuts": [],
+    "conditions": [
+      "具体说明作品、期间、市场和控制资料的一方"
+    ],
+    "counterarguments": [
+      "证据掌握不对称，权利人可能难以取得训练记录。"
+    ],
+    "openQuestions": [
+      "缺失一份入库记录能证明多少事实？"
+    ],
+    "tags": [
+      "审查"
+    ],
+    "lastReviewed": "2026-12-30",
+    "version": "v4.2",
+    "route": "evidence"
+  }
+]
