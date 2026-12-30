@@ -1,0 +1,25 @@
+name: Import verified research sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate the original archive and restore its tracked files
+        run: |
+          set -eu
+          test "$(git ls-files '*.zip' | wc -l)" -eq 1
+          archive=$(find . -maxdepth 1 -name '*.zip' -print -quit)
+          echo "f2f9608e682f9c36dcfdd2ae8bc90e6b5586385571446f2afa55ace2d3e2f209  $archive" | sha256sum --check
+          unzip -n "$archive" -x '.github/*'
+          git add .gitignore app components content docs lib scripts tests *.md *.tsx *.ts *.mjs *.json *.yaml
+          git rm -- "$archive"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore the tested research site, source references and documentation'
+          git push origin HEAD:main
