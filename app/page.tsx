@@ -2,14 +2,14 @@ import { Intro } from "../components/Intro";
 import { url } from "../lib/nav";
 export default function Home() {
   return (
-    <div className="wrap home" data-pagefind-body>
+    <div className="home" data-pagefind-body>
       <Intro />
-      <section className="explore">
+      <section className="wrap explore">
         <p className="eyebrow">研究路径　/　EXPLORE</p>
         <div className="paths">
           {[
             ["argument", "论证地图", "12 个命题，从复制事实到证明责任"],
-            ["pipeline", "训练流程", "追踪作品在四个技术环节中的形态"],
+            ["cases", "案例展览馆", "从 Google 图书到生成式 AI，七件案子里的读者选择"],
             ["typology", "类型化决策树", "改变授权条件，比较三类训练"],
           ].map(([link, t, sub], i) => (
             <a href={url(link)} key={link}>
@@ -23,7 +23,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="author">
+      <section className="wrap author">
         <div>
           <p className="eyebrow">生成式 AI 数据训练的著作权论证实验室</p>
           <h2>
@@ -32,7 +32,7 @@ export default function Home() {
         </div>
         <div>
           <p>罗思琪　上海财经大学法学院</p>
-          <a href={url("thesis")}>v4.2 预答辩版　查看更新记录 ↗</a>
+          <a href={url("thesis")}>阅读论文节选 ↗</a>
         </div>
       </section>
     </div>
