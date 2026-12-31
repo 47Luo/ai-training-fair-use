@@ -60,7 +60,7 @@ export function Header() {
           {[
             ["argument", "论证地图"],
             ["three-step", "实验室"],
-            ["cases", "案例库"],
+            ["cases", "案例展览馆"],
             ["thesis", "论文"],
           ].map(([id, title]) => (
             <a

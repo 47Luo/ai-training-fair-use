@@ -1,167 +1,256 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { art, files } from "./Artwork";
 import { url, notice } from "../lib/nav";
-function Field({ active }: { active: boolean }) {
+const chapters = ["少了一百元", "两位法官的分歧", "读者的选择", "回到她的书桌"];
+function Choice({
+  labels,
+  active,
+  set,
+}: {
+  labels: string[];
+  active: number;
+  set: (i: number) => void;
+}) {
   return (
-    <svg
-      className="field"
-      viewBox="0 0 560 450"
-      role="img"
-      aria-label="文件分层汇入模型的概念图，数据访问权与训练授权需要分别核查"
-    >
-      <defs>
-        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1" fill="currentColor" opacity=".26" />
-        </pattern>
-        <linearGradient id="paper" x2="1" y2="1">
-          <stop stopColor="var(--bg)" />
-          <stop offset="1" stopColor="var(--tint)" />
-        </linearGradient>
-        <linearGradient id="wire">
-          <stop stopColor="currentColor" />
-          <stop offset="1" stopColor="currentColor" stopOpacity=".3" />
-        </linearGradient>
-      </defs>
-      <rect x="4" y="20" width="551" height="397" fill="url(#dots)" />
-      <g stroke="currentColor" strokeWidth="1.2">
-        {[4, 3, 2, 1, 0].map((i) => (
-          <g key={i} transform={"translate(0 " + i * 22 + ")"}>
-            <path
-              d="M28 162L159 91L265 149L134 221Z"
-              fill={i === 3 ? "currentColor" : "url(#paper)"}
-            />
-            <path d="M28 162v5l106 59 131-72v-5l-131 72z" fill="var(--bg)" />
-          </g>
-        ))}
-      </g>
-      <g transform="matrix(.95 .52 -.9 .49 157 106)" fill="currentColor">
-        <rect width="42" height="10" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <rect
-            key={i}
-            y={25 + i * 11}
-            width={i % 3 === 0 ? "58" : "78"}
-            height="2.4"
-            opacity=".66"
-          />
-        ))}
-      </g>
-      <g stroke="url(#wire)" fill="none">
-        {Array.from({ length: 32 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${214 + (i % 4) * 10} ${181 + i * 2.45} C315 ${115 + i * 5} 329 ${367 - i * 7} 414 ${295 - i * 4.5}`}
-            strokeWidth={i % 6 === 0 ? 1.8 : 0.76}
-          />
-        ))}
-      </g>
-      <g stroke="currentColor" fill="var(--bg)" strokeWidth="1.3">
-        {[0, 1, 2].map((j) => (
-          <g key={j} transform={"translate(" + j * 47 + " " + -j * 26 + ")"}>
-            {Array.from({ length: 6 }, (_, i) => (
-              <g key={i}>
-                {j < 2 &&
-                  [0, 1, 2, 3, 4, 5].map((k) => (
-                    <path
-                      key={k}
-                      d={`M395 ${196 + i * 25} L442 ${170 + k * 25}`}
-                      opacity=".22"
-                    />
-                  ))}
-                <circle
-                  cx="395"
-                  cy={196 + i * 25}
-                  r={j === 1 ? 5 : 4}
-                  fill={active || i % 3 === j ? "currentColor" : "var(--bg)"}
-                />
-              </g>
-            ))}
-          </g>
-        ))}
-      </g>
-      <g
-        fill="currentColor"
-        fontSize="11"
-        fontFamily="monospace"
-        letterSpacing="1"
-      >
-        <path
-          d="M62 100V65h60M466 325v45h-72"
-          fill="none"
-          stroke="currentColor"
-        />
-        <text x="62" y="54">
-          01 / CORPUS
-        </text>
-        <text x="391" y="390">
-          02 / MODEL
-        </text>
-        <text x="30" y="385">
-          +　　 +　　 +
-        </text>
-      </g>
-    </svg>
+    <div className="pick">
+      {labels.map((v, i) => (
+        <button key={v} onClick={() => set(i)} aria-pressed={active === i}>
+          {v}
+        </button>
+      ))}
+    </div>
   );
 }
 export function Intro() {
-  const [answer, A] = useState(-1);
-  const reduced = useReducedMotion();
+  const [bill, B] = useState(0),
+    [model, M] = useState(0),
+    [answer, A] = useState(-1);
   return (
-    <section className="hero">
-      <div className="heroCopy">
-        <p className="eyebrow">
-          <i />
-          模拟案例　/　01　数据许可
-        </p>
-        <h1>
-          能下载，
-          <br />
-          就能用来<span>训练</span>吗？
-        </h1>
-        <p className="lead">
-          一家 AI
-          公司从小说平台批量下载作品。合同只写了“允许下载”，这些小说就能用于模型训练吗？
-        </p>
-        <div className="answers">
-          {["可以直接用", "还要查授权"].map((t, i) => (
-            <button
-              className={answer === i ? "selected" : ""}
-              aria-pressed={answer === i}
-              onClick={() => A(i)}
-              key={t}
-            >
-              <b>{i ? "B" : "A"}</b>
+    <>
+      <section className="cover">
+        <div className="wrap spread">
+          <div>
+            <small>第一章　 /　 一位连载作者的来信　 ·　 虚构情境</small>
+            <h1>
+              读者去了哪里<em>？</em>
+            </h1>
+            <p>
+              以前每晚十点更新《夜航来信》，总有个读者抢着在底下猜凶手。这阵子没见他了，倒是在推荐栏里一本
+              AI 写的海上悬疑小说下面，碰见了那个熟悉的头像。
+            </p>
+            <p>
+              我买了几章来读，没找到一句自己的原文。要是九月的稿费没有
+              <em>少掉两成</em>，我大概还会跟他争上几句，船长究竟有没有说谎。
+            </p>
+            <a className="openbook" href="#part1">
+              翻开她的账单　　 ↓
+            </a>
+            <span>罗思琪　·　上海财经大学法学院</span>
+          </div>
+          <a
+            className="packet"
+            href="#part1"
+            aria-label="查看九月稿酬明细"
+            dangerouslySetInnerHTML={{ __html: files }}
+          />
+        </div>
+        <div className="wrap contents">
+          {chapters.map((t, i) => (
+            <a href={"#part" + (i + 1)} key={t}>
+              <i>0{i + 1}</i>
               {t}
-            </button>
+            </a>
           ))}
         </div>
-        <div aria-live="polite">
-          {answer >= 0 ? (
-            <motion.div
-              className="answer"
-              initial={reduced ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <strong>{answer ? "你抓住了关键。" : "下载条款还不够。"}</strong>
-              依论文观点，平台须有权许可这部小说用于训练。平台无权时，还要查其他授权渠道。
-              <div>
-                <a href={url("argument") + "#C06"}>展开论证地图 →</a>　
-                <a href={url("typology")}>改变事实 ↗</a>
-              </div>
+      </section>
+      <div className="story wrap">
+        <section id="part1">
+          <article>
+            <small>01　 /　 九月的账单　·　模拟数据</small>
+            <h2>少了一百元，少了多少读者？</h2>
+            <p>
+              来信里附着一张结算单，八月五百元，九月四百元。要是照她原来的算法，每章卖一元，平台和作者对半分，少收一百元，正好就少卖了两百章。可我们翻到结算单背后，才发现上面连九月按几成结算都没写。
+            </p>
+            <p>
+              不妨替她把账补全。下面两种填法，哪一种能和四百元的到账金额对上？
+            </p>
+            <Choice
+              labels={["还是 1,000 章", "只买了 800 章"]}
+              active={bill}
+              set={B}
+            />
+            <div className="receipt" aria-live="polite">
+              <b>
+                {bill ? "800 章 × 1 元 × 50%" : "1,000 章 × 1 元 × 40%"}
+                　＝　400 元
+              </b>
+              <p>
+                {bill
+                  ? "按原来的分成比例，读者合计少买了两百章。至于走了几个人，账上看不出来。二十个人各少买十章，和一百个人各少买两章，作者收到的钱恰好一样。"
+                  : "只要平台把作者的分成从五成调到四成，哪怕老读者一章没落下，她也只能收到四百元。换一种填法，看看分成照旧时会怎样。"}
+              </p>
+            </div>
+            <p>
+              后来她找到了合同，九月仍按五成分账。
+              {bill
+                ? "九月卖出的八百章，和你算的一样。"
+                : "这样一来，分成变化的解释就可以排除了，九月实际卖了八百章。"}
+              可那个爱猜凶手的读者，即使在别人的书下留过言，怎么就能断定他没有回来读完这一章呢？
+            </p>
+          </article>
+          <aside>
+            <div dangerouslySetInnerHTML={{ __html: art }} />
+            要是你也追过连载，大概记得，有时攒上半个月再读，恰恰是因为舍不得一口气看完。
+            <br />
+            <a href={url("thesis") + "#p307"}>
+              论文第四章 · 怎样判断读者转向 ↗
+            </a>
+          </aside>
+        </section>
+        <section id="part2">
+          <article>
+            <small>02　 /　 美国判例　·　比较法参考</small>
+            <h2>一本书能替代另一本书吗？</h2>
+            <p>
+              要回答这个问题，先想想你上一次翻书是为了什么。假如你只记得某个海难故事里有一句话，想核对出处，在
+              Google
+              图书里输入几个关键词，看到前后几行也许就够了。可是如果你正读到船长失踪的那一夜，搜到这几行字，只会更想找来原书。
+            </p>
+            <p>
+              这恰好是 <a href={url("cases") + "#google"}>Google 图书案</a>{" "}
+              里耐人寻味的地方。为了让人搜到这几行字，Google
+              扫描了整本书。美国第二巡回上诉法院在 2015
+              年审查读者究竟能看到多少内容时，留意到一个细节，碰到词典和食谱，Google
+              连这样的片段也不提供。查一个词、做一道菜，几行字就可能够用了。
+            </p>
+            <p>
+              再回来看我们的读者。要是他惦记的是船长的下落，换一本书当然无济于事。可他也许只是喜欢每晚临睡前跟人赌一赌谁是凶手。果真如此，另一本从没抄过《夜航来信》的小说，也有机会把他留住。
+            </p>
+            <h3>2025 年 6 月，两位法官遇上了相似的难题</h3>
+            <p>
+              6 月 23 日，审理{" "}
+              <a href={url("cases") + "#bartz"}>Anthropic 案</a> 的 Alsup
+              法官举了一个颇有说服力的例子。让孩子们读书、学写作，难免有人将来会写出更受欢迎的书。倘若作者担心日后多出一位竞争对手，就有权阻止别人学习，文学创作又该怎样延续？
+            </p>
+            <p>
+              两天后，<a href={url("cases") + "#K3"}>Meta 案</a> 的 Chhabria
+              法官关注的是模型生成作品的速度和规模。用《夜航来信》来打个比方，人学会写作要花许多年，模型却可以在很短的时间里写出大量新书。假如读者每天只翻推荐栏的前两页，原作被挤到几十页以后，纵然每一本新书都找不到一句雷同的文字，作者靠连载获得收入的机会也可能受损。这就是这篇论文想讨论的
+              <b>市场稀释</b>。
+            </p>
+            <p>
+              说来有些意外，两位法官对竞争的看法相去甚远，就各自审理的训练行为，却都支持了开发者的合理使用抗辩。Meta
+              案留下的难题，恰好也是来信的作者碰到的。她能认出一个熟悉的头像，手里却没有一份记录，能说明那两百章究竟是怎样少掉的。
+            </p>
+          </article>
+          <aside>
+            两份裁判都来自美国加州北区联邦地区法院。分歧在于如何看待竞争带来的损失。美国合理使用的市场影响因素与下文的中国法分析各有适用依据。
+            <br />
+            <a href={url("cases")}>进入案例展览馆，查阅七件案子的出处 ↗</a>
+          </aside>
+        </section>
+        <section id="part3">
+          <article>
+            <small>03　 /　 回到《夜航来信》　·　模拟记录</small>
+            <h2>那些没买的章节</h2>
+            <p>
+              假设平台愿意帮忙，把过去几个月购章习惯相近的老读者分成两组。八月，两组各买了五百章《夜航来信》。到了九月，开始读那批
+              AI
+              小说的一组只买了三百章，没接触过新书的另一组，仍和上月一样买了五百章。
+            </p>
+            <p>
+              这比一张结算单多告诉了我们一点，少卖的两百章恰好都出在读过新书的那一组。可要是平台先撤下了这组读者首页的《夜航来信》，再把别的书推过去，他们也许只是顺手点开了眼前那一本。要区分这两种解释，还得把推荐栏换书的日子和读者开始少买章节的日子排在一起。
+            </p>
+            <p>
+              即使确认有人把买下一章的钱花在了新书上，作者要追究用她的书训练模型的那家公司，还得弄清这些新书究竟出自哪个模型。
+            </p>
+            <h3>再翻一页，看看开发者的记录</h3>
+            <Choice
+              labels={["只在下载清单里", "训练时用过原作", "新书来自另一模型"]}
+              active={model}
+              set={M}
+            />
+            <div className="receipt" aria-live="polite">
+              {
+                [
+                  "按本文的理解，公司把整本书下载保存时就已经复制了作品。可要是清洗数据时又剔除了这本书，单凭下载清单就很难解释它怎样影响了模型写故事的能力。",
+                  "训练记录对上了。下一步要查，使用这部作品对模型写出同类故事的能力有何影响，又有多少这样的故事真的进入了读者的书架。",
+                  "假如另一模型从未用这部小说训练，就不能把它带走的读者算到这次复制头上。作者少收的钱依旧真实，追查的方向却要改变。",
+                ][model]
+              }
+            </div>
+            <p>
+              这也是作者独自查账最难走下去的地方。她即使把每月的稿费都记到分，也没法从自己的账本里翻出平台的阅读记录，更无从知道开发者最后选了哪些书来训练模型。
+            </p>
+            <a href={url("evidence")}>哪些证据可以请对方提供？ ↗</a>
+          </article>
+          <aside>
+            论文第四章 · 原文节选
+            <blockquote>
+              “若读者转向的是未使用原作训练的模型所生成的内容，这部分分流就不能计入。”
+            </blockquote>
+            <a href={url("thesis") + "#p274"}>查看出处 ↗</a>　
+            <a href={url("market-dilution")}>查看因果链 ↗</a>
+          </aside>
+        </section>
+        <section id="part4">
+          <article>
+            <small>04　 /　 本文主张与立法建议</small>
+            <h2>今晚十点，她还会更新吗？</h2>
+            <p>
+              写到这里，读者也许已经替开发者想好了一句回话，既然这么难证明读者是怎样走的，难道公司把书拿去训练就一定有错吗？
+            </p>
+            <p>
+              不妨把日历往前翻几个月。那时新模型还没上线，老读者依旧每晚来猜凶手，开发者却已把整部《夜航来信》存进了自己的书库。双方拿出的合同上写着，平台允许批量下载。凭这句话，开发者就能把书用于模型训练吗？
+            </p>
+            <Choice
+              labels={["可以直接用", "还要查授权"]}
+              active={answer}
+              set={A}
+            />
+            <div aria-live="polite">
+              {answer >= 0 && (
+                <div className="receipt">
+                  {answer
+                    ? "你想看的下一份材料，是平台和作者签的合同。"
+                    : "下载条款只回答了能否把书存下来。"}{" "}
+                  平台有权许可训练吗？如果没有，还能从别处取得许可吗？
+                  <br />
+                  <a href={url("argument") + "#C06"}>展开论证地图 →</a>
+                </div>
+              )}
+            </div>
+            <p>
+              如果确实没有取得许可，接下来才轮到合理使用。依本文对《著作权法》第24条的理解，现有列举情形很难容纳这种全文复制，法院也不能单凭自己觉得某项技术有益，就为它另开一个例外。论文因此提出一项立法建议。我们借这封来信，试一试这项建议会怎样运作。
+            </p>
+            <h3>假如开发者想做一款助读工具</h3>
+            <p>
+              先问它为什么需要《夜航来信》。假如为了帮助读者理解航海术语，一套已有授权的航海读本花费不多就能做到，开发者又有什么理由一定要免费使用这部小说？只有确实难以取得许可，这批作品对公众又有难以用合理成本替代的实际用处，才有继续讨论的余地。
+              <a href={url("statute")}>查看拟议例外的完整条件 ↗</a>
+            </p>
+            <h3>再看作者靠什么维持连载</h3>
+            <p>
+              这时，前面那两百章才派上用场。一个月的起伏很难说明问题。倘若一季过去，付费追更的老读者一直在明显减少，又有证据把分流追溯到这次训练带来的批量写作能力，作者靠连载取得收入的正常途径就可能受到实质妨碍。按本文主张，一旦发生这样的冲突，助读工具再有用也不能抵消它。
+            </p>
+            <h3>倘若受影响的只有几位读者呢？</h3>
+            <p>
+              即使连载仍能维持，开发者若只需稍作调整，限制批量续写就能避免这部分损失，又不耽误任何人查阅难懂的航海术语，让作者独自承受损失，恐怕也很难说得过去。
+            </p>
+            <p>
+              回信写到最后，我倒很想知道，那个老读者猜对了没有。不过给她的第一条建议已经可以写下来了。请平台把九月的推荐记录和购章明细放在一起，尤其看看那些新书上架以前，老读者是不是已经开始少买了。
+            </p>
+            <a href={url("three-step")}>换一组事实，重走三步检验 →</a>
+            <p>
               <small>{notice}</small>
-            </motion.div>
-          ) : (
-            <small>{notice}</small>
-          )}
-        </div>
+            </p>
+          </article>
+          <aside>
+            本文把市场稀释放在后两步中，作为需要证据支持的事实。它本身不能单独决定合理使用是否成立。
+            <br />
+            <a href={url("thesis") + "#p272"}>论文第四章 · 原文 ↗</a>
+          </aside>
+        </section>
       </div>
-      <div className="illustration">
-        <Field active={answer >= 0} />
-        <div className="fig">
-          <span>FIG. 01</span> 从作品副本到模型参数
-        </div>
-      </div>
-    </section>
+    </>
   );
 }
