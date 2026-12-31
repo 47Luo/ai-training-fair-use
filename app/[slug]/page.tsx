@@ -1,3 +1,4 @@
+import { Gallery } from "../../components/Gallery";
 import { entries, routes, url } from "../../lib/nav";
 import { claims, cases, citations, sources } from "../../lib/content";
 import { Graph } from "../../components/Graph";
@@ -35,23 +36,7 @@ function body(id: Slug) {
     case "market-dilution":
       return <Market />;
     case "cases":
-      return cases.map((c) => (
-        <article id={c.id} className="block" key={c.id}>
-          <small>{c.region}</small>
-          <h2>{c.title}</h2>
-          <p>{c.facts}</p>
-          <h3>{c.issue}</h3>
-          <p>
-            {c.id === "K3" ? "比较法参考" : "法院裁判"}　{c.ruling}
-          </p>
-          <p>本文用途与限度　{c.limit}</p>
-          <details open>
-            <summary>论文所引资料 · 正文段落 {c.para}</summary>
-            {c.body}
-          </details>
-          <Ref n={c.id === "K1" ? 2 : c.id === "K2" ? 9 : 11} />
-        </article>
-      ));
+      return <Gallery notes={cases} />;
     case "bibliography":
       return (
         <>
@@ -125,11 +110,7 @@ function body(id: Slug) {
       return (
         <>
           <Overview />
-          <h2 id="versions">版本记录</h2>
-          <p>
-            v4.2　预答辩版，首次整理四章、12
-            个命题与三组案例。尚无可核对的上一版，暂不标示论文改动。
-          </p>
+
           <h2>原文索引</h2>
           <p>段落与字符从 0 起算，末位不含。脚注见文献与案例。仅展示节选。</p>
           {[
@@ -337,9 +318,7 @@ function body(id: Slug) {
     case "questions":
       return (
         <>
-          <p>
-            以下是从论文抽出的研究问题，供进一步查证。尚无其他稿本可供版本比较。
-          </p>
+          <p>以下是从论文抽出的研究问题，供进一步查证。</p>
           {claims.map((c) => (
             <article key={c.id} id={c.id} className="block">
               <small>{c.id}　待验证</small>
@@ -370,13 +349,13 @@ function body(id: Slug) {
         <>
           <h2>罗思琪</h2>
           <p>上海财经大学法学院</p>
-          <p>《人工智能数据训练的合理使用问题研究》v4.2 预答辩版</p>
+          <p>《人工智能数据训练的合理使用问题研究》</p>
           <p>
-            本站将研究思路整理为模拟情境、论证地图和证据问题。研究观点属于作者，案例依原稿记载整理，比较法材料仅供对照。请以正式发布的法律文本、裁判和论文为准。
+            本站将研究思路整理为模拟情境、论证地图和证据问题。研究观点属于作者，案例展览馆还收录了论文之外的公开裁判材料，比较法材料仅供对照。请以正式发布的法律文本、裁判和论文为准。
           </p>
           <h2>引用与隐私</h2>
           <p>
-            引用时请标明作者、题名、版本和章节，勿将拟议条文作为正式法规。原稿未随站点发布。选择在浏览器内处理，深浅色偏好保存在本机。GitHub
+            引用时请标明作者、题名和章节，勿将拟议条文作为正式法规。原稿未随站点发布。选择在浏览器内处理，深浅色偏好保存在本机。GitHub
             Pages 提供静态托管。
           </p>
           <a href={url("thesis")}>查看来源索引 →</a>
@@ -391,11 +370,13 @@ export default async function Topic({ params }: Props) {
   return (
     <div
       data-pagefind-body
-      className={"wrap topic " + (slug === "argument" ? "wide" : "")}
+      className={
+        "wrap topic " + (slug === "argument" || slug === "cases" ? "wide" : "")
+      }
     >
-      <a href={url()}>← 模拟案例</a>
+      <a href={url()}>← 读者去了哪里？</a>
       <p className="eyebrow">研究专题　/　{String(i + 1).padStart(2, "0")}</p>
-      <h1>{routes[slug]}</h1>
+      <h1 id="hall">{routes[slug]}</h1>
       {body(slug)}
       <a className="next" href={url(next[0])}>
         继续阅读　{next[1]} →
