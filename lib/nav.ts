@@ -8,7 +8,7 @@ export const routes = {
   "market-dilution": "市场稀释",
   statute: "条文对照",
   evidence: "证明责任",
-  cases: "案例库",
+  cases: "案例展览馆",
   bibliography: "文献网络",
   glossary: "术语表",
   questions: "开放问题",
