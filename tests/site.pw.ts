@@ -9,6 +9,11 @@ test("case, graph, decision, local search", async ({ page }) => {
   });
   await page.goto("./");
   await page.screenshot({ path: "reports/desktop.png" });
+  await page.locator(".openbook").click();
+  await page.getByText("只买了 800 章").click();
+  await expect(page.locator("#part1")).toContainText("少买了两百章");
+  await page.getByRole("button", { name: "新书来自另一模型" }).click();
+  await expect(page.locator("#part3")).toContainText("从未用这部小说训练");
   await page.getByText("还要查授权").click();
   await page.getByText("展开论证地图", { exact: false }).click();
   await expect(page.locator("aside")).toContainText("数据集中");
@@ -53,4 +58,15 @@ test("responsive and accessibility", async ({ page }) => {
       fail.push(slug + " " + v.id + " " + v.nodes[0].html.slice(0, 100));
   }
   expect(fail).toEqual([]);
+});
+test("展厅内对读与返回故事", async ({ page }) => {
+  await page.goto("cases/");
+  await expect(page.locator(".museum article")).toHaveCount(7);
+  await page.locator('.shelves a[href="#openai"]').click();
+  await page.locator("#openai summary").click();
+  await expect(page.locator("#openai details p")).toBeVisible();
+  await page.locator("#openai .pair").click();
+  await expect(page).toHaveURL(/#K3$/);
+  await page.locator(".museum > .pair").click();
+  await expect(page).toHaveURL(/#part3$/);
 });
